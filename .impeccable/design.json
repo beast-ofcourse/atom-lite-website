@@ -1,36 +1,142 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-17T00:00:00.000Z",
+  "generatedAt": "2026-12-25T00:00:00.000Z",
   "title": "Design System: Atom-lite Website",
   "extensions": {
     "colorMeta": {
-      "kraft": { "role": "neutral", "displayName": "Kraft Ground", "canonical": "#e7dcc3" },
-      "kraft-deep": { "role": "neutral", "displayName": "Deep Kraft", "canonical": "#ded0b2" },
-      "card": { "role": "neutral", "displayName": "Card Stock", "canonical": "#efe6d0" },
-      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#211e1a" },
-      "ink-soft": { "role": "neutral", "displayName": "Ink Soft", "canonical": "#484236" },
-      "stamp": { "role": "primary", "displayName": "Signal Stamp", "canonical": "#8c2f22" },
-      "rule": { "role": "neutral", "displayName": "Hairline", "canonical": "rgba(33, 30, 26, 0.24)" },
-      "tab": { "role": "neutral", "displayName": "Catalogue Tab", "canonical": "#cdbb9a" }
+      "kraft": {
+        "role": "neutral",
+        "displayName": "Kraft Ground",
+        "canonical": "#e7dcc3"
+      },
+      "kraft-deep": {
+        "role": "neutral",
+        "displayName": "Deep Kraft",
+        "canonical": "#ded0b2"
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card Stock",
+        "canonical": "#efe6d0"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#211e1a"
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "#484236"
+      },
+      "stamp": {
+        "role": "primary",
+        "displayName": "Signal Stamp",
+        "canonical": "#8c2f22"
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(33, 30, 26, 0.24)"
+      },
+      "rule-soft": {
+        "role": "neutral",
+        "displayName": "Soft Hairline",
+        "canonical": "rgba(33, 30, 26, 0.13)"
+      },
+      "wash-soft": {
+        "role": "neutral",
+        "displayName": "Wash Soft",
+        "canonical": "rgba(255, 255, 255, 0.35)"
+      },
+      "wash-lighter": {
+        "role": "neutral",
+        "displayName": "Wash Lighter",
+        "canonical": "rgba(255, 255, 255, 0.4)"
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display — Bricolage Grotesque", "purpose": "Product name and chapter titles." },
-      "body": { "displayName": "Body — Geist", "purpose": "Prose and UI copy." },
-      "label": { "displayName": "Label — Geist Mono", "purpose": "Commands, dates, catalogue metadata." }
+      "display": {
+        "displayName": "Display — Bricolage Grotesque",
+        "purpose": "Product name and chapter titles."
+      },
+      "body": {
+        "displayName": "Body — Geist",
+        "purpose": "Prose and UI copy."
+      },
+      "label": {
+        "displayName": "Label — Geist Mono",
+        "purpose": "Commands, catalogue metadata, and the TUI caption."
+      }
     },
     "shadows": [
-      { "name": "install-slip", "value": "0 18px 42px rgba(33, 30, 26, 0.13)", "purpose": "Front install card." },
-      { "name": "filed-card", "value": "0 8px 20px rgba(33, 30, 26, 0.08)", "purpose": "Session cards at rest." },
-      { "name": "document-sheet", "value": "0 16px 40px rgba(33, 30, 26, 0.1)", "purpose": "Documentation paper." }
+      {
+        "name": "install-slip",
+        "value": "0 18px 42px rgba(33, 30, 26, 0.13)",
+        "purpose": "Front install card."
+      },
+      {
+        "name": "terminal-frame",
+        "value": "0 18px 42px rgba(33, 30, 26, 0.16)",
+        "purpose": "The framed real TUI capture."
+      },
+      {
+        "name": "provider-card",
+        "value": "0 10px 24px rgba(33, 30, 26, 0.08)",
+        "purpose": "Small filed provider cards."
+      },
+      {
+        "name": "browser-capture",
+        "value": "0 16px 36px rgba(33, 30, 26, 0.12)",
+        "purpose": "Real browser UI captures."
+      },
+      {
+        "name": "document-sheet",
+        "value": "0 16px 40px rgba(33, 30, 26, 0.1)",
+        "purpose": "Documentation paper."
+      }
     ],
     "motion": [
-      { "name": "entrance", "value": "gsap expo.out, 0.6–0.9s", "purpose": "Single orchestrated first-load entrance; additive from a visible state." },
-      { "name": "hover-lift", "value": "translateY(-2px), 160–180ms ease", "purpose": "Linked cards and panels." },
-      { "name": "focus-ring", "value": "2px #8c2f22, offset 3px", "purpose": "Keyboard focus." }
+      {
+        "name": "hero-entrance",
+        "value": "gsap expo.out, 0.6–0.95s",
+        "purpose": "Single orchestrated first-load entrance from an already-visible state."
+      },
+      {
+        "name": "scroll-reveal",
+        "value": "gsap ScrollTrigger once, expo.out 0.6–0.9s",
+        "purpose": "Staggered reveals for tool rows, providers, browser captures, and closing command."
+      },
+      {
+        "name": "diagram-draw",
+        "value": "DrawSVGPlugin 0.9s stagger 0.06",
+        "purpose": "Connector lines draw in as the architecture diagram enters."
+      },
+      {
+        "name": "paper-shader",
+        "value": "WebGL half-resolution, pauses hidden",
+        "purpose": "Kozo fibre and press grain; still frame under reduced motion."
+      },
+      {
+        "name": "hover-lift",
+        "value": "translateY(-2px), 180ms ease",
+        "purpose": "Provider cards."
+      },
+      {
+        "name": "focus-ring",
+        "value": "2px #8c2f22, offset 3px",
+        "purpose": "Keyboard focus."
+      }
     ],
     "breakpoints": [
-      { "name": "compact", "value": "560px" },
-      { "name": "tablet", "value": "920px" }
+      {
+        "name": "compact",
+        "value": "560px"
+      },
+      {
+        "name": "tablet",
+        "value": "920px"
+      }
     ]
   },
   "components": [
@@ -47,30 +153,38 @@
       "kind": "button",
       "refersTo": "button-secondary",
       "description": "Quiet alternative action with a dashed hairline edge.",
-      "html": "<button class=\"ds-btn-secondary\">See the docs</button>",
+      "html": "<button class=\"ds-btn-secondary\">npx atom-lite \"fix the failing test\"</button>",
       "css": ".ds-btn-secondary { display:inline-flex; align-items:center; justify-content:space-between; gap:12px; width:100%; padding:15px 17px; border:1px dashed rgba(33,30,26,0.24); border-radius:3px; background:transparent; color:#211e1a; font-family:'Geist Mono',ui-monospace,monospace; font-size:0.9rem; cursor:pointer; transition:background-color 180ms ease; } .ds-btn-secondary:hover { background:rgba(33,30,26,0.05); } .ds-btn-secondary:focus-visible { outline:2px solid #8c2f22; outline-offset:3px; }"
-    },
-    {
-      "name": "Catalogue Card",
-      "kind": "card",
-      "refersTo": "card-catalogue",
-      "description": "A filed slip: hairline border, card-stock ground, soft offset shadow.",
-      "html": "<article class=\"ds-card\"><span class=\"ds-card-id\">S-041</span><h3 class=\"ds-card-title\">Session title</h3></article>",
-      "css": ".ds-card { background:#ded0b2; border:1px solid rgba(33,30,26,0.24); border-radius:3px; padding:14px 15px 16px; box-shadow:0 8px 20px rgba(33,30,26,0.08); transition:transform 180ms ease; } .ds-card:hover { transform:translateY(-2px); } .ds-card-id { font-family:'Geist Mono',ui-monospace,monospace; font-size:0.6rem; color:#8c2f22; } .ds-card-title { font-family:'Bricolage Grotesque',Georgia,serif; font-weight:600; font-size:1rem; margin:7px 0 0; }"
-    },
-    {
-      "name": "Catalogue Tab",
-      "kind": "nav",
-      "description": "Mono uppercase filter with an inverted active state.",
-      "html": "<button class=\"ds-tab is-active\">Today</button>",
-      "css": ".ds-tab { font-family:'Geist Mono',ui-monospace,monospace; font-size:0.68rem; letter-spacing:0.07em; text-transform:uppercase; padding:8px 10px; border:1px solid transparent; border-radius:2px; background:transparent; color:#484236; cursor:pointer; } .ds-tab:hover { background:rgba(33,30,26,0.07); color:#211e1a; } .ds-tab.is-active { background:#211e1a; color:#efe6d0; border-color:#211e1a; } .ds-tab:focus-visible { outline:2px solid #8c2f22; outline-offset:3px; }"
     },
     {
       "name": "Install Slip",
       "kind": "card",
+      "refersTo": "card-catalogue",
       "description": "The front card of the drawer, holding the product name and the install action.",
       "html": "<section class=\"ds-slip\"><h1>atom-lite</h1><p>Local-first, model-agnostic coding agent for the terminal.</p></section>",
-      "css": ".ds-slip { background:#efe6d0; border:1px solid rgba(33,30,26,0.24); border-radius:4px; padding:clamp(26px,3.4vw,54px); box-shadow:0 18px 42px rgba(33,30,26,0.13); } .ds-slip h1 { font-family:'Bricolage Grotesque',Georgia,serif; font-weight:800; font-size:clamp(3.1rem,6vw,5.1rem); line-height:0.94; letter-spacing:-0.035em; margin:0 0 16px; } .ds-slip p { color:#484236; max-width:34ch; }"
+      "css": ".ds-slip { position:relative; background:#efe6d0; border:1px solid rgba(33,30,26,0.24); border-radius:4px; padding:clamp(26px,3.4vw,54px); box-shadow:0 18px 42px rgba(33,30,26,0.13); } .ds-slip h1 { font-family:'Bricolage Grotesque',Georgia,serif; font-weight:800; font-size:clamp(3.1rem,6vw,5.1rem); line-height:0.94; letter-spacing:-0.035em; margin:0 0 16px; } .ds-slip p { color:#484236; max-width:34ch; }"
+    },
+    {
+      "name": "Terminal Capture",
+      "kind": "card",
+      "refersTo": "terminal-capture",
+      "description": "The real Atom-lite TUI startup screenshot, filed in an ink frame with a mono caption.",
+      "html": "<section class=\"tui-stage\" aria-label=\"Atom-lite terminal interface\"><div class=\"tui-frame\"><img class=\"tui-capture\" src=\"/assets/Atom-lite-tui.png\" alt=\"Atom-lite terminal interface\" width=\"1490\" height=\"876\" /></div><p class=\"tui-caption\">TUI · startup screen</p></section>",
+      "css": ".tui-stage { width:100%; max-width:620px; display:flex; flex-direction:column; gap:12px; } .tui-frame { padding:10px; background:#211e1a; border:1px solid #211e1a; border-radius:4px; box-shadow:0 18px 42px rgba(33,30,26,0.16); } .tui-capture { display:block; width:100%; height:auto; border-radius:2px; } .tui-caption { margin:0; font-family:'Geist Mono',ui-monospace,monospace; font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase; color:#484236; }"
+    },
+    {
+      "name": "Chapter Diagram",
+      "kind": "card",
+      "description": "Hand-set SVG of the small core and four extension points; connectors draw with DrawSVGPlugin.",
+      "html": "<div class=\"diagram\" role=\"img\" aria-label=\"One agent loop at the centre, extended by Pi extensions, MCP servers, skills, and interchangeable providers\">…</div>",
+      "css": ".diagram { background:#efe6d0; border:1px solid rgba(33,30,26,0.24); border-radius:4px; box-shadow:0 16px 36px rgba(33,30,26,0.09); padding:clamp(12px,2vw,24px); } .diagram-branch rect, .diagram-core rect { fill:#efe6d0; stroke:#211e1a; stroke-width:1.2; } .diagram-core rect { fill:#ded0b2; stroke-width:1.6; }"
+    },
+    {
+      "name": "Browser Capture",
+      "kind": "card",
+      "description": "A real dark- or light-theme capture of the optional --serve browser UI.",
+      "html": "<figure class=\"browser-shot\"><img src=\"/assets/Dark-theme-card.png\" alt=\"Real Atom-lite browser UI in the dark theme\" width=\"1200\" height=\"675\" /><figcaption><span>Dark theme</span><span>Real capture</span></figcaption></figure>",
+      "css": ".browser-shot { margin:0; padding:8px; background:#211e1a; border:1px solid rgba(33,30,26,0.24); border-radius:4px; box-shadow:0 16px 36px rgba(33,30,26,0.12); } .browser-shot img { display:block; width:100%; height:auto; border-radius:2px; } .browser-shot figcaption { display:flex; justify-content:space-between; gap:12px; padding:10px 4px 2px; font-family:'Geist Mono',ui-monospace,monospace; font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase; color:#efe6d0; }"
     },
     {
       "name": "Document Sheet",
@@ -82,19 +196,36 @@
   ],
   "narrative": {
     "northStar": "The Catalogue Drawer",
-    "overview": "The site is an open archive drawer, not a marketing funnel. Warm kraft stock is the ground and the card faces; deep charcoal ink carries every word; one signal-red rubber stamp marks the active card and nothing else. The interface borrows the grammar of a library card catalogue — tabbed dividers, filed slips, ruled lines, a stamped call number — and makes the install command the front card's working action. Content is deliberately factual: the product's own README voice, real screenshots, a real terminal recording, and no invented social proof. The personality is precise, handmade, and unsentimental. Density is moderate: one chapter per screen, generous separation between chapters, tight groups inside a card. The WebGL layer draws faint kozo fibre and press grain on the ground; it is material, not decoration, and rests under reduced motion.",
+    "overview": "The site is an open archive drawer, not a marketing funnel. Warm kraft stock is the ground and the card faces; deep charcoal ink carries every word; one signal-red rubber stamp marks the front slip and nothing else. The front of the drawer pairs the stamped install slip with the real Atom-lite TUI startup capture in an ink frame. Below it, ruled catalogue leaves carry the small-core diagram, the twelve built-in tools, provider profiles, the real session recording, the optional browser surface, the docs, the FAQ, and a footer carrying the live npm total downloads count. Content is deliberately factual: the product's own README voice, real captures, a real terminal recording, and no invented social proof. The WebGL layer draws faint kozo fibre and press grain on the ground; it is material, not decoration, and rests under reduced motion.",
     "keyCharacteristics": [
-      "Kraft ground and card stock, one signal red reserved for active state",
+      "Kraft ground and card stock, one signal red reserved for the stamp and markers",
       "Display grotesk with real weight, monospace for commands, dates, and labels",
-      "Ruled catalogue cards with small corner radii and soft, offset shadows",
-      "One orchestrated entrance; hover and press feedback on every control",
-      "Real product captures only; no fabricated claims or testimonials"
+      "Ruled catalogue leaves with small corner radii and soft, offset shadows",
+      "One orchestrated GSAP entrance and scroll-triggered reveals with DrawSVG diagram lines",
+      "Real product captures only — the TUI capture is the actual screenshot",
+      "No fabricated claims or testimonials"
     ],
     "rules": [
-      { "name": "The One Stamp Rule", "body": "Signal red appears only on an active state, an identifier, or a marker. It never becomes a large fill or a background wash.", "section": "colors" },
-      { "name": "The Ink Rule", "body": "Contrast comes from ink weight, not from adding colour to secondary text; secondary copy is tinted from the same charcoal hue.", "section": "colors" },
-      { "name": "The Label Rule", "body": "Uppercase mono is for catalogue metadata only, never for an eyebrow above a heading. The heading carries its own weight.", "section": "typography" },
-      { "name": "The Border-or-Shadow Rule", "body": "A surface takes a hairline border or a soft shadow for its edge, never a heavy border stacked under a soft shadow.", "section": "elevation" }
+      {
+        "name": "The One Stamp Rule",
+        "body": "Signal red appears only on an active state, an identifier, or a marker. It never becomes a large fill or a background wash.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Rule",
+        "body": "Contrast comes from ink weight, not from adding colour to secondary text; secondary copy is tinted from the same charcoal hue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Label Rule",
+        "body": "Uppercase mono is for catalogue metadata only, never for an eyebrow above a heading. The heading carries its own weight.",
+        "section": "typography"
+      },
+      {
+        "name": "The Border-or-Shadow Rule",
+        "body": "A surface takes a hairline border or a soft shadow for its edge, never a heavy border stacked under a soft shadow.",
+        "section": "elevation"
+      }
     ],
     "dos": [
       "Do keep the install command as the unmistakable primary action in the first viewport.",
@@ -103,6 +234,7 @@
       "Do honour prefers-reduced-motion across GSAP and the shader."
     ],
     "donts": [
+      "Don't replace the real TUI capture with a simulated or recreated terminal.",
       "Don't add testimonials, customer counts, pricing, or other claims the repository cannot support.",
       "Don't invent a production domain; NEXT_PUBLIC_SITE_URL is the only canonical source.",
       "Don't use gradient text, glass decoration, hard offset shadows, or emoji as icons.",

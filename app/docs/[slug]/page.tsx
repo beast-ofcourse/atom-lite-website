@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import JsonLd from "@/components/JsonLd";
 import { docs, getDoc, repositoryDocsUrl } from "@/lib/docs";
+import { breadcrumbData, siteUrl } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -14,6 +16,13 @@ export async function generateMetadata({ params }: Props) {
   return {
     title: doc ? `${doc.title} — Atom-lite docs` : "Documentation — Atom-lite",
     description: doc?.intro,
+    alternates: { canonical: `/docs/${slug}` },
+    openGraph: {
+      title: doc ? `${doc.title} — Atom-lite docs` : "Documentation — Atom-lite",
+      description: doc?.intro,
+      url: `/docs/${slug}`,
+      type: "article",
+    },
   };
 }
 
@@ -28,6 +37,13 @@ export default async function DocPage({ params }: Props) {
 
   return (
     <article className="doc-sheet">
+      <JsonLd
+        data={breadcrumbData([
+          { name: "Atom-lite", url: siteUrl },
+          { name: "Documentation", url: `${siteUrl}/docs` },
+          { name: doc.title, url: `${siteUrl}/docs/${slug}` },
+        ])}
+      />
       <Link href="/docs" className="doc-back">
         ← Documentation index
       </Link>

@@ -1,5 +1,7 @@
 import Link from "next/link";
+import AtomMark from "@/components/AtomMark";
 import { docGroups } from "@/lib/docs";
+import { productVersion } from "@/lib/seo";
 
 export default function DocsLayout({
   children,
@@ -9,14 +11,7 @@ export default function DocsLayout({
       <PaperBackdrop />
       <header className="topbar docs-topbar">
         <Link className="brand" href="/" aria-label="Atom-lite home">
-          <svg className="atom-mark" viewBox="0 0 32 32" aria-hidden="true">
-            <g fill="none" stroke="currentColor" strokeWidth="1.5">
-              <ellipse cx="16" cy="16" rx="12.5" ry="4.8" />
-              <ellipse cx="16" cy="16" rx="12.5" ry="4.8" transform="rotate(60 16 16)" />
-              <ellipse cx="16" cy="16" rx="12.5" ry="4.8" transform="rotate(120 16 16)" />
-            </g>
-            <circle cx="16" cy="16" r="2.4" fill="var(--stamp)" />
-          </svg>
+          <AtomMark />
           <span className="brand-name">atom-lite</span>
         </Link>
         <nav className="site-nav" aria-label="Primary">
@@ -50,7 +45,7 @@ export default function DocsLayout({
             ))}
           </nav>
           <div className="docs-rail-foot">
-            <span>v0.16.2</span>
+            <span>v{productVersion}</span>
             <span>MIT licensed</span>
           </div>
         </aside>

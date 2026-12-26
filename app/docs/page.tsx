@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { docGroups } from "@/lib/docs";
+import { productVersion } from "@/lib/seo";
 
 export const metadata = {
   title: "Documentation — Atom-lite",
   description:
     "Install, use, configure, and extend Atom-lite, a local-first coding agent for the terminal.",
+  alternates: { canonical: "/docs" },
 };
 
 export default function DocsIndex() {
@@ -12,7 +14,7 @@ export default function DocsIndex() {
     <article className="doc-sheet">
       <h1>Documentation</h1>
       <p className="doc-intro">
-        These pages mirror the published documentation for Atom-lite 0.16.2.
+        These pages mirror the published documentation for Atom-lite {productVersion}.
         Every page documents shipped behavior and gives copy-pasteable examples.
       </p>
 

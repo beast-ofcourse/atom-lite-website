@@ -24,20 +24,45 @@ test("homepage carries the product pitch, install action, and real proof", () =>
     "Local-first, model-agnostic coding agent for the terminal",
     "npm install -g atom-lite",
     "npx atom-lite",
+    "Atom-lite-tui.png",
     "Dark-theme-card.png",
-    "Atom-lite-demo.webm",
-    "Ten tools",
+    "Light-theme-card.png",
+    "demo-session.mp4",
+    "Twelve tools",
   ]) {
     assert.ok(html.includes(needle), `homepage missing: ${needle}`);
   }
 
-  const source = read("components/Home.tsx");
+  const home = read("components/Home.tsx");
+  assert.ok(
+    home.includes("Atom-lite-tui.png"),
+    "hero missing the real TUI capture",
+  );
+  const sections = read("components/HomeSections.tsx");
   for (const asset of [
     "Dark-theme-card.png",
     "Light-theme-card.png",
-    "Atom-lite-demo.webm",
+    "demo-session.mp4",
+    "demo-session-poster.jpg",
   ]) {
-    assert.ok(source.includes(asset), `source missing real asset: ${asset}`);
+    assert.ok(sections.includes(asset), `source missing real asset: ${asset}`);
+  }
+});
+
+test("homepage presents the current feature list", () => {
+  const html = read(".next/server/app/index.html");
+  for (const phrase of [
+    "Not a fork of Pi.",
+    "Pi extensions, plus Lua.",
+    "Code Mode for MCP.",
+    "Code Mode for built-ins.",
+    "Every built-in tool is a switch.",
+    "Rough prompt? Shift+Tab.",
+    "Side question? /btw.",
+    "Subagents in plain sight.",
+    "Content-free usage telemetry is opt-out",
+  ]) {
+    assert.ok(html.includes(phrase), `homepage missing feature: ${phrase}`);
   }
 });
 
@@ -73,6 +98,20 @@ test("sitemap and robots use the configurable canonical origin", () => {
   }
   assert.match(sitemap, /sitemap/);
   assert.doesNotMatch(sitemap, /atom-lite\.dev/);
+});
+
+test("npm download count is live, cached, and never hardcoded", () => {
+  const home = read("components/Home.tsx");
+  assert.ok(!/\b[0-9],[0-9]{3}\b/.test(home), "homepage must not hardcode a download count");
+  const component = read("components/NpmDownloads.tsx");
+  assert.ok(component.includes('fetch("/api/npm-downloads"'));
+  assert.ok(component.includes("Intl.NumberFormat"));
+  const route = read("app/api/npm-downloads/route.ts");
+  assert.ok(route.includes("api.npmjs.org/downloads/point"));
+  assert.ok(route.includes("atom-lite"));
+  assert.ok(route.includes("revalidate"));
+  const html = read(".next/server/app/index.html");
+  assert.ok(html.includes("npm total downloads"));
 });
 
 test("documentation routes render their own headings", () => {

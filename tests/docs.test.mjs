@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { docs, docGroups, getDoc } from "../lib/docs.ts";
 
 test("documentation mirrors the published Atom-lite docs", () => {
-  assert.equal(docs.length, 14);
+  assert.equal(docs.length, 17);
   const slugs = docs.map((doc) => doc.slug);
   assert.equal(new Set(slugs).size, slugs.length, "slugs must be unique");
   assert.deepEqual(slugs, [
@@ -13,15 +13,18 @@ test("documentation mirrors the published Atom-lite docs", () => {
     "cli",
     "commands",
     "tools",
+    "codemode",
     "sessions",
     "goals",
     "safety",
+    "telemetry",
     "config",
     "providers",
     "agents",
     "extensions",
     "web",
     "troubleshooting",
+    "eval",
   ]);
   assert.deepEqual(
     docGroups.map((group) => group.title),
@@ -71,7 +74,7 @@ test("getDoc resolves known pages and rejects unknown ones", () => {
   assert.equal(getDoc("not-a-page"), undefined);
 });
 
-test("built-in tools page lists all ten tools", () => {
+test("built-in tools page lists all twelve tools", () => {
   const tools = getDoc("tools");
   const list = tools.sections.find((s) => s.heading === "The catalogue").list;
   for (const name of [
@@ -84,8 +87,25 @@ test("built-in tools page lists all ten tools", () => {
     "webfetch",
     "websearch",
     "task",
-    "todo",
+    "goal",
+    "question",
+    "tool_search",
   ]) {
     assert.ok(list.some((item) => item.startsWith(`${name} —`)), `missing ${name}`);
   }
+  assert.ok(!list.some((item) => item.startsWith("todo —")), "removed todo tool");
+});
+
+test("Code Mode and Telemetry pages mirror the current docs", () => {
+  for (const slug of ["codemode", "telemetry", "eval"]) {
+    const doc = getDoc(slug);
+    assert.ok(doc, `missing doc: ${slug}`);
+    assert.match(doc.source, new RegExp(`^docs/${slug}\\.md$`));
+  }
+  const telemetry = JSON.stringify(getDoc("telemetry"));
+  assert.match(telemetry, /DO_NOT_TRACK=1/);
+  assert.match(telemetry, /on by default/i);
+  const codemode = JSON.stringify(getDoc("codemode"));
+  assert.match(codemode, /runtime\.codeMode\.mode/);
+  assert.match(codemode, /MCP/);
 });

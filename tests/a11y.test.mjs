@@ -14,17 +14,16 @@ test("pages declare language and a skip link", () => {
 
 test("every image in the rendered home page has alt text", () => {
   const images = [...home.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
-  assert.ok(images.length >= 1, "expected a real product image");
+  assert.ok(images.length >= 3, "expected the TUI capture and the two browser captures");
   for (const image of images) {
     assert.match(image, /alt="[^"]+"/, `image without alt: ${image.slice(0, 120)}`);
   }
 });
 
-test("tabs expose selection, control, and keyboard wiring", () => {
-  assert.match(home, /role="tab"/);
-  assert.match(home, /aria-controls="session-panel"/);
-  assert.match(home, /aria-labelledby="tab-/);
-  assert.match(home, /aria-selected="true"/);
+test("the hero terminal is the real TUI capture with intrinsic size", () => {
+  assert.match(home, /src="\/assets\/Atom-lite-tui\.png"/);
+  assert.match(home, /class="tui-capture"[^>]*width="1490"[^>]*height="876"/);
+  assert.match(home, /alt="Atom-lite terminal interface/);
 });
 
 test("the primary action is named for assistive technology", () => {

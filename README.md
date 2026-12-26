@@ -16,25 +16,17 @@ npm run build
 npm start              # production server on :3000
 ```
 
-## Checks
-
-```bash
-npm test                     # 16 tests
-npm run docs:check
-npm run typecheck
-npm run build
-```
+`npm test` and the build-output tests read `.next/server/app/*.html`, so run
+`npm run build` first.
 
 The dev server allows `127.0.0.1` as a local origin for tooling.
 
 ## Deploy
 
 The project is ready for Vercel with zero configuration. `.env.production`
-sets the canonical origin to `https://atomlite.dev`, which drives
-`metadataBase`, `robots.txt`, and `sitemap.xml`. That domain was unregistered
-when selected (RDAP 404); register it and point Vercel at it before launch. If
-the domain changes, update `.env.production` and rebuild. Without the variable
-those files use `http://localhost:3000` so no domain is invented.
+sets the canonical origin for `metadataBase`, `robots.txt`, and `sitemap.xml`.
+If the domain changes, update `.env.production` and rebuild. Without the
+variable those files use `http://localhost:3000` so no domain is invented.
 
 ## Content
 
@@ -48,16 +40,37 @@ support.
 
 Real product material in `public/assets/`:
 
-- `Atom-lite-demo.webm` — terminal session recording
+- `Atom-lite-tui.png` — real Atom-lite terminal interface capture (startup
+  screen) shown in the homepage hero
+- `demo-session.mp4` — terminal session recording
 - `Dark-theme.png`, `Light-theme.png` — browser UI captures
-- `demo-poster.png` — poster frame derived from the recording
+- `Dark-theme-card.png`, `Light-theme-card.png` — 1200×675 derivatives used by
+  the browser-surface chapter
+- `demo-session-poster.jpg` — poster frame derived from the recording
 
-Each raster carries embedded provenance. Keep it when replacing assets.
+Each raster carries embedded provenance in its `impeccable:prompt` PNG text
+chunk. Keep it when replacing assets.
 
 ## Design
 
-The committed visual world is "The Session Drawer" — a kraft card catalogue.
+The committed visual world is "The Catalogue Drawer" — a kraft card catalogue.
 Its contract is in `.impeccable/surfaces/home.md`. `DESIGN.md` records the
-system after the finish review. Motion is one GSAP entrance plus state
-feedback; the WebGL layer draws paper fibre and honours
-`prefers-reduced-motion`.
+system, and `.impeccable/design.json` carries the machine-readable sidecar.
+
+The homepage hero pairs the stamped install slip with the real Atom-lite TUI
+capture. Motion is GSAP: one orchestrated hero entrance, a paper WebGL shader,
+and scroll-triggered reveals with `ScrollTrigger` and `DrawSVGPlugin` for the
+architecture diagram. Every timeline runs inside `gsap.matchMedia()` and stops
+under `prefers-reduced-motion`.
+
+The GSAP agent skills (official `greensock/gsap-skills`) are installed under
+`.agents/skills/` alongside the Impeccable skill.
+
+## Live data
+
+The footer shows the npm total download count for `atom-lite`.
+`components/NpmDownloads.tsx` requests `/api/npm-downloads`, and
+`app/api/npm-downloads/route.ts` sums the npm registry's download point API
+over the package's full published range with a one-hour server cache. The count
+is never hardcoded: if the npm API is unreachable the footer shows a dash
+instead of a stale or invented number.

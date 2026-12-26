@@ -2,83 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import AtomMark from "./AtomMark";
 import PaperShader from "./PaperShader";
-
-type Group = "today" | "week" | "workspace";
-
-type Session = {
-  id: string;
-  title: string;
-  meta: string;
-  group: Group;
-  visual?: "dark" | "light" | "video";
-};
-
-const sessions: Session[] = [
-  {
-    id: "s-041",
-    title: "Hi, check the agentic loop and…",
-    meta: "Today · 12:41 · 18 messages",
-    group: "today",
-    visual: "dark",
-  },
-  {
-    id: "s-040",
-    title: "TUI session · 52 seconds",
-    meta: "Today · 11:58 · recorded run",
-    group: "today",
-    visual: "video",
-  },
-  {
-    id: "s-039",
-    title: "Draft the release notes for v0.16",
-    meta: "Today · 09:12 · 6 messages",
-    group: "today",
-  },
-  {
-    id: "s-038",
-    title: "try using write and edit tools to…",
-    meta: "Yesterday · 20:04 · 22 messages",
-    group: "week",
-    visual: "light",
-  },
-  {
-    id: "s-037",
-    title: "Review the scheduler and ADR 0002",
-    meta: "3 days ago · 14 messages",
-    group: "week",
-  },
-  {
-    id: "s-036",
-    title: "Trace a session across two workspaces",
-    meta: "5 days ago · 9 messages",
-    group: "week",
-  },
-  {
-    id: "s-035",
-    title: "hi, how are you?",
-    meta: "Monday · 2 messages",
-    group: "workspace",
-  },
-  {
-    id: "s-034",
-    title: "Configure a local Ollama provider",
-    meta: "Monday · 11 messages",
-    group: "workspace",
-  },
-  {
-    id: "s-033",
-    title: "Extend the agent with a Pi extension",
-    meta: "Last week · 27 messages",
-    group: "workspace",
-  },
-];
-
-const tabs: { id: Group; label: string }[] = [
-  { id: "today", label: "Today" },
-  { id: "week", label: "Previous 7 days" },
-  { id: "workspace", label: "By workspace" },
-];
 
 const tools = [
   "read",
@@ -90,36 +15,13 @@ const tools = [
   "webfetch",
   "websearch",
   "task",
-  "todo",
+  "goal",
+  "question",
+  "tool_search",
 ];
 
 const INSTALL = "npm install -g atom-lite";
 const NPX = 'npx atom-lite "fix the failing test"';
-
-function AtomMark() {
-  return (
-    <svg className="atom-mark" viewBox="0 0 32 32" aria-hidden="true">
-      <g fill="none" stroke="currentColor" strokeWidth="1.5">
-        <ellipse cx="16" cy="16" rx="12.5" ry="4.8" />
-        <ellipse
-          cx="16"
-          cy="16"
-          rx="12.5"
-          ry="4.8"
-          transform="rotate(60 16 16)"
-        />
-        <ellipse
-          cx="16"
-          cy="16"
-          rx="12.5"
-          ry="4.8"
-          transform="rotate(120 16 16)"
-        />
-      </g>
-      <circle cx="16" cy="16" r="2.4" fill="var(--stamp)" />
-    </svg>
-  );
-}
 
 function CopyIcon() {
   return (
@@ -145,10 +47,17 @@ function CopyIcon() {
   );
 }
 
-function PlayIcon() {
+function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="play-icon">
-      <path d="M8 5.5v13l10-6.5z" fill="currentColor" />
+    <svg viewBox="0 0 20 20" aria-hidden="true" className="copy-icon">
+      <path
+        d="M4.5 10.5 8.2 14.2 15.5 6.2"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
@@ -156,7 +65,6 @@ function PlayIcon() {
 export default function Home() {
   const rootRef = useRef<HTMLElement>(null);
   const resetRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [active, setActive] = useState<Group>("today");
   const [copied, setCopied] = useState<"install" | "npx" | null>(null);
 
   useEffect(() => {
@@ -193,11 +101,6 @@ export default function Home() {
             },
             0.58,
           )
-          .from(
-            ".js-session",
-            { y: 30, x: 26, duration: 0.85, stagger: 0.08 },
-            0.22,
-          )
           .from(".js-tools", { y: 10, duration: 0.6 }, 0.75);
 
         return () => timeline.kill();
@@ -229,20 +132,6 @@ export default function Home() {
     resetRef.current = setTimeout(() => setCopied(null), 1400);
   }
 
-  function onTabKey(event: React.KeyboardEvent<HTMLButtonElement>, index: number) {
-    if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
-    event.preventDefault();
-    let next = index;
-    if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
-    if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
-    if (event.key === "Home") next = 0;
-    if (event.key === "End") next = tabs.length - 1;
-    setActive(tabs[next].id);
-    document.getElementById(`tab-${tabs[next].id}`)?.focus();
-  }
-
-  const visible = sessions.filter((session) => session.group === active);
-
   return (
     <div className="page" ref={rootRef as React.RefObject<HTMLDivElement>}>
       <PaperShader />
@@ -253,9 +142,7 @@ export default function Home() {
           <span className="brand-name">atom-lite</span>
         </a>
         <nav className="site-nav" aria-label="Primary">
-          <a href="/docs">
-            Docs
-          </a>
+          <a href="/docs">Docs</a>
           <a
             href="https://github.com/beast-ofcourse/atom-lite"
             target="_blank"
@@ -276,9 +163,10 @@ export default function Home() {
           </p>
           <div className="rule js-rule" aria-hidden="true" />
           <p className="mechanism">
-            One agent loop. Ten built-in tools. Durable sessions you can resume.
-            Extend it with Pi extensions, MCP, and skills. No account, telemetry,
-            or control plane required.
+            One agent loop. Twelve built-in tools. Durable sessions you can
+            resume. Extend it with Pi extensions, Lua extensions, MCP, and
+            skills. No account or control plane required; content-free usage
+            telemetry is opt-out.
           </p>
 
           <div className="install-block">
@@ -293,7 +181,7 @@ export default function Home() {
             >
               <span className="command-text">{INSTALL}</span>
               <span className="copy-button" aria-hidden="true">
-                <CopyIcon />
+                {copied === "install" ? <CheckIcon /> : <CopyIcon />}
               </span>
               <span className="sr-only" aria-live="polite">
                 {copied === "install" ? "Copied install command" : ""}
@@ -306,7 +194,7 @@ export default function Home() {
             >
               <span className="command-text">{NPX}</span>
               <span className="copy-button" aria-hidden="true">
-                <CopyIcon />
+                {copied === "npx" ? <CheckIcon /> : <CopyIcon />}
               </span>
               <span className="sr-only" aria-live="polite">
                 {copied === "npx" ? "Copied one-shot command" : ""}
@@ -331,86 +219,23 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="drawer" aria-label="Session archive">
-          <div className="drawer-head">
-            <div className="tabs" role="tablist" aria-label="Session groups">
-              {tabs.map((tab, index) => (
-                <button
-                  key={tab.id}
-                  id={`tab-${tab.id}`}
-                  type="button"
-                  role="tab"
-                  aria-selected={active === tab.id}
-                  aria-controls="session-panel"
-                  tabIndex={active === tab.id ? 0 : -1}
-                  className={`tab ${active === tab.id ? "is-active" : ""}`}
-                  onClick={() => setActive(tab.id)}
-                  onKeyDown={(event) => onTabKey(event, index)}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-            <span className="drawer-count">
-              {String(visible.length).padStart(2, "0")} filed
-            </span>
+        <section className="tui-stage" aria-label="Atom-lite terminal interface">
+          <div className="tui-frame">
+            <img
+              className="tui-capture"
+              src="/assets/Atom-lite-tui.png"
+              alt="Atom-lite terminal interface: pixel atom logo, a startup tip, Extensions listing web-scraper, MCP listing playwright as disabled over stdio, an empty prompt with a cursor, and a status bar showing the free model, yolo mode and ready state."
+              width={1490}
+              height={876}
+              decoding="async"
+            />
           </div>
-
-          <div className="card-stack" role="tabpanel" id="session-panel" aria-labelledby={`tab-${active}`}>
-            {visible.map((session, index) => (
-              <article
-                className={`session-card slot-${index} js-session`}
-                key={session.id}
-              >
-                <div className="session-head">
-                  <span className="session-id">{session.id}</span>
-                  <span className="session-meta">{session.meta}</span>
-                </div>
-                <h2 className="session-title">{session.title}</h2>
-                {session.visual === "dark" && (
-                  <img
-                    className="session-shot"
-                    src="/assets/Dark-theme-card.png"
-                    alt="Real Atom-lite web UI, dark theme"
-                    width={1200}
-                    height={675}
-                  />
-                )}
-                {session.visual === "light" && (
-                  <img
-                    className="session-shot"
-                    src="/assets/Light-theme-card.png"
-                    alt="Real Atom-lite web UI, light theme"
-                    width={1200}
-                    height={675}
-                  />
-                )}
-                {session.visual === "video" && (
-                  <div className="session-video">
-                    <video
-                      controls
-                      preload="none"
-                      poster="/assets/demo-poster.png"
-                      aria-label="Real Atom-lite terminal session recording"
-                    >
-                      <source
-                        src="/assets/Atom-lite-demo.webm"
-                        type="video/webm"
-                      />
-                    </video>
-                    <span className="video-badge" aria-hidden="true">
-                      <PlayIcon /> TUI · 00:52
-                    </span>
-                  </div>
-                )}
-              </article>
-            ))}
-          </div>
+          <p className="tui-caption">TUI · startup screen</p>
         </section>
       </main>
 
       <footer className="tool-strip wrap js-tools" aria-label="Built-in tools">
-        <span className="tool-strip-label">Ten tools</span>
+        <span className="tool-strip-label">Twelve tools</span>
         <ul>
           {tools.map((tool) => (
             <li key={tool}>{tool}</li>
