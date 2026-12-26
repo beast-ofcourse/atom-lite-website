@@ -3,7 +3,7 @@ import { docGroups } from "@/lib/docs";
 import { productVersion } from "@/lib/seo";
 
 export const metadata = {
-  title: "Documentation — Atom-lite",
+  title: { absolute: "Documentation — Atom-lite" },
   description:
     "Install, use, configure, and extend Atom-lite, a local-first coding agent for the terminal.",
   alternates: { canonical: "/docs" },

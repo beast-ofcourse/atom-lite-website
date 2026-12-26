@@ -14,7 +14,11 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const doc = getDoc(slug);
   return {
-    title: doc ? `${doc.title} — Atom-lite docs` : "Documentation — Atom-lite",
+    title: {
+      absolute: doc
+        ? `${doc.title} — Atom-lite docs`
+        : "Documentation — Atom-lite",
+    },
     description: doc?.intro,
     alternates: { canonical: `/docs/${slug}` },
     openGraph: {
