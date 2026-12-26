@@ -67,11 +67,11 @@ test("homepage presents the current feature list", () => {
 });
 
 test("header Docs link points to the site docs, not GitHub", () => {
-  const source = read("components/Home.tsx");
-  assert.ok(source.includes('href="/docs"'), "homepage Docs link must be internal");
+  const source = read("components/SiteHeader.tsx");
+  assert.ok(source.includes('href="/docs"'), "header Docs link must be internal");
   assert.ok(
     !source.includes("github.com/beast-ofcourse/atom-lite/tree/master/docs"),
-    "homepage Docs link must not point at repository docs",
+    "header Docs link must not point at repository docs",
   );
   const html = read(".next/server/app/index.html");
   assert.match(html, /href="\/docs"/);
@@ -111,7 +111,9 @@ test("npm download count is live, cached, and never hardcoded", () => {
   assert.ok(route.includes("atom-lite"));
   assert.ok(route.includes("revalidate"));
   const html = read(".next/server/app/index.html");
-  assert.ok(html.includes("npm total downloads"));
+  const header = html.match(/<header[^>]*class="topbar[^"]*"[\s\S]*?<\/header>/)?.[0] ?? "";
+  assert.ok(header.includes("npm total downloads"), "npm count must sit in the top bar");
+  assert.ok(header.includes("NpmDownloads") || header.includes("npm-stat"));
 });
 
 test("documentation routes render their own headings", () => {

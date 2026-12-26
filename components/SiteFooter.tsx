@@ -1,5 +1,4 @@
 import AtomMark from "./AtomMark";
-import NpmDownloads from "./NpmDownloads";
 import { productVersion } from "@/lib/seo";
 
 export default function SiteFooter() {
@@ -30,12 +29,9 @@ export default function SiteFooter() {
             npm
           </a>
         </nav>
-        <div className="site-footer-meta">
-          <span>
-            v{productVersion} · MIT licensed · Node.js 22.19+
-          </span>
-          <NpmDownloads />
-        </div>
+        <p className="site-footer-meta">
+          v{productVersion} · MIT licensed · Node.js 22.19+
+        </p>
       </div>
     </footer>
   );

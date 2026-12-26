@@ -346,8 +346,7 @@ framed terminal capture. No organic clip paths and no many-vertex polygons.
 - Native `<details>` with a drawn plus marker that rotates to a cross when
   open.
 - Footer carries the brand mark, tagline, Documentation / GitHub / npm links,
-  the version / licence / Node baseline, and the live npm total downloads
-  count (fetched from `/api/npm-downloads`, tabular numerals, never hardcoded).
+  and the version / licence / Node baseline.
 
 ### Documentation
 - Top bar: atom-orbit mark and wordmark left, Docs and GitHub right.

@@ -473,7 +473,19 @@ button {
   }
 
   .topbar {
+    flex-wrap: wrap;
+    row-gap: 10px;
     min-height: 64px;
+    padding-block: 12px 10px;
+  }
+
+  .topbar .npm-stat {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: flex-start;
+    margin: 0;
+    padding-top: 8px;
+    border-top: 1px solid var(--rule-soft);
   }
 
   .site-nav {
@@ -1035,11 +1047,6 @@ button {
 
 .site-footer-meta {
   width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-2) var(--sp-5);
   margin: 0;
   padding-top: var(--sp-4);
   border-top: 1px solid var(--rule-soft);
@@ -1053,6 +1060,10 @@ button {
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
   color: var(--ink);
   text-decoration: none;
   transition: color 160ms ease;
@@ -1060,6 +1071,11 @@ button {
 
 .npm-stat:hover {
   color: var(--stamp);
+}
+
+.topbar .npm-stat {
+  margin-left: clamp(12px, 2.4vw, 32px);
+  margin-right: auto;
 }
 
 .npm-stat-icon {

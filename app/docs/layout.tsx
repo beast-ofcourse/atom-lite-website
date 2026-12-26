@@ -1,5 +1,5 @@
 import Link from "next/link";
-import AtomMark from "@/components/AtomMark";
+import SiteHeader from "@/components/SiteHeader";
 import { docGroups } from "@/lib/docs";
 import { productVersion } from "@/lib/seo";
 
@@ -9,18 +9,7 @@ export default function DocsLayout({
   return (
     <div className="docs-page">
       <PaperBackdrop />
-      <header className="topbar docs-topbar">
-        <Link className="brand" href="/" aria-label="Atom-lite home">
-          <AtomMark />
-          <span className="brand-name">atom-lite</span>
-        </Link>
-        <nav className="site-nav" aria-label="Primary">
-          <Link href="/docs">Docs</Link>
-          <a href="https://github.com/beast-ofcourse/atom-lite" target="_blank" rel="noreferrer noopener">
-            GitHub
-          </a>
-        </nav>
-      </header>
+      <SiteHeader className="docs-topbar" />
 
       <div className="docs-body">
         <aside className="docs-rail" aria-label="Documentation navigation">

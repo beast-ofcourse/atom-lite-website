@@ -68,9 +68,9 @@ The GSAP agent skills (official `greensock/gsap-skills`) are installed under
 
 ## Live data
 
-The footer shows the npm total download count for `atom-lite`.
+The header shows the npm total download count for `atom-lite`.
 `components/NpmDownloads.tsx` requests `/api/npm-downloads`, and
 `app/api/npm-downloads/route.ts` sums the npm registry's download point API
 over the package's full published range with a one-hour server cache. The count
-is never hardcoded: if the npm API is unreachable the footer shows a dash
+is never hardcoded: if the npm API is unreachable the header shows a dash
 instead of a stale or invented number.

@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import AtomMark from "./AtomMark";
 import PaperShader from "./PaperShader";
+import SiteHeader from "./SiteHeader";
 
 const tools = [
   "read",
@@ -136,22 +136,7 @@ export default function Home() {
     <div className="page" ref={rootRef as React.RefObject<HTMLDivElement>}>
       <PaperShader />
 
-      <header className="topbar wrap js-topbar">
-        <a className="brand" href="/" aria-label="Atom-lite home">
-          <AtomMark />
-          <span className="brand-name">atom-lite</span>
-        </a>
-        <nav className="site-nav" aria-label="Primary">
-          <a href="/docs">Docs</a>
-          <a
-            href="https://github.com/beast-ofcourse/atom-lite"
-            target="_blank"
-            rel="noreferrer noopener"
-          >
-            GitHub
-          </a>
-        </nav>
-      </header>
+      <SiteHeader className="js-topbar" />
 
       <main className="stage" id="main">
         <section className="install-card js-install" aria-labelledby="product-name">
